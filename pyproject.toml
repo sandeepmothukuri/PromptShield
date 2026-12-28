@@ -7,7 +7,10 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Sandeep Mothukuri" }]
 
-dependencies = []
+dependencies = ["httpx>=0.27.2,<1"]
+
+[tool.setuptools]
+py-modules = ["promptshield_cli"]
 
 [project.scripts]
 promptshield = "promptshield_cli:main"
