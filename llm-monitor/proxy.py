@@ -32,7 +32,7 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from classifier import ATTACK_TYPES, SECRET_PATTERNS, classify, scan_secrets
@@ -248,6 +248,11 @@ def _build_event(
 # --------------------------------------------------------------------------- #
 # Endpoints
 # --------------------------------------------------------------------------- #
+@app.get("/", include_in_schema=False)
+async def docs_redirect():
+    return RedirectResponse("/docs")
+
+
 @app.get("/healthz")
 def healthz() -> dict[str, Any]:
     """Liveness probe. Does not touch the model runtime."""
