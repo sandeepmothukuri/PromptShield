@@ -90,6 +90,8 @@ The Docker deployment is the primary lab path:
 git clone https://github.com/sandeepmothukuri/PromptShield.git
 cd PromptShield
 cp .env.example .env
+# Generate the Wazuh certificates once, before starting the stack.
+docker compose -f config/generate-indexer-certs.yml run --rm generator
 docker compose up -d
 ./scripts/setup.sh
 ```
